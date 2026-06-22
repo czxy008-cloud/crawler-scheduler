@@ -1,0 +1,40 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  mode: "debug"
+
+mysql:
+  host: "127.0.0.1"
+  port: 3306
+  username: "root"
+  password: "root"
+  database: "crawler_scheduler"
+  charset: "utf8mb4"
+  max_open_conns: 100
+  max_idle_conns: 20
+  conn_max_lifetime: 3600
+
+redis:
+  host: "127.0.0.1"
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 50
+  min_idle_conns: 10
+  dial_timeout: 5000
+  read_timeout: 3000
+  write_timeout: 3000
+
+scheduler:
+  task_queue_key: "crawler:task_queue"
+  visited_set_key: "crawler:visited"
+  processing_set_key: "crawler:processing"
+  metrics_key: "crawler:metrics"
+  scan_interval_sec: 10
+  worker_pool_size: 20
+
+monitor:
+  alert_threshold_fail_rate: 0.3
+  alert_email: "admin@example.com"
+  auto_isolate: true
+  isolation_threshold: 10
